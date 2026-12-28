@@ -1,0 +1,16 @@
+[package]
+name = "goita"
+version = "0.3.0"
+description = "Core game engine for Goita, including round/game state management, turn validation, scoring rules, ans special hand event handling."
+readme = "./README.md"
+authors = ["surumeika1987"]
+edition = "2024"
+rust-version = "1.88.0"
+repository = "https://github.com/surumeika1987/rust-goita"
+keywords = ["goita", "game", "board_game"]
+license = "MIT"
+
+[package.metadata.docs.rs]
+
+[dependencies]
+rand = "0.10"
