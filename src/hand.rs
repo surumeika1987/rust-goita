@@ -112,7 +112,7 @@ impl Hand {
     ///
     /// # Example
     /// ```
-    /// use goita_core::{Hand, Piece};
+    /// use goita::{Hand, Piece};
     ///
     /// let mut hand = Hand::new();
     /// hand.add(Piece::Shi);
@@ -156,7 +156,7 @@ impl Default for Hand {
 ///
 /// # Example
 /// ```rust
-/// use goita_core::{hand, Piece};
+/// use goita::{hand, Piece};
 ///
 /// let h = hand! {
 ///     Piece::Shi => 3,

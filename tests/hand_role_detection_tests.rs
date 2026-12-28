@@ -3,7 +3,7 @@ use goita::*;
 mod common;
 
 // 北家の手牌に歩が5枚含まれる配牌を作成し、deal_hands 実行時に
-// FivePawn 役イベント（対象プレイヤー: North）が正しく発生することを検証するテスト。
+// FiveShi 役イベント（対象プレイヤー: North）が正しく発生することを検証するテスト。
 #[test]
 fn test_is_five_pawn() {
     let mut round = GoitaRound::new(BoardDirection::North);
@@ -13,7 +13,7 @@ fn test_is_five_pawn() {
             hand! {
                 Piece::Gold => 2,
                 Piece::Silver => 1,
-                Piece::Pawn => 5,
+                Piece::Shi => 5,
             },
             hand! {
                 Piece::King => 2,
@@ -24,11 +24,11 @@ fn test_is_five_pawn() {
             hand! {
                 Piece::Silver => 3,
                 Piece::Knight => 4,
-                Piece::Pawn => 1,
+                Piece::Shi => 1,
             },
             hand! {
                 Piece::Lance => 4,
-                Piece::Pawn => 4,
+                Piece::Shi => 4,
             },
         ])
         .unwrap();
@@ -36,14 +36,14 @@ fn test_is_five_pawn() {
     println!("Deal event: {:?}", deal_event);
     assert_eq!(
         deal_event,
-        DealEvent::FivePawn {
+        DealEvent::FiveShi {
             player: BoardDirection::North
         }
     );
 }
 
 // 両チームに「歩5枚」の配牌者がいるケースを作り、deal_hands の結果として
-// DealEvent::FivePawnBothTeams が返ることを確認するテスト。
+// DealEvent::FiveShiBothTeams が返ることを確認するテスト。
 #[test]
 fn test_is_five_pawn_both_team() {
     let mut round = GoitaRound::new(BoardDirection::North);
@@ -53,7 +53,7 @@ fn test_is_five_pawn_both_team() {
             hand! {
                 Piece::Gold => 2,
                 Piece::Silver => 1,
-                Piece::Pawn => 5,
+                Piece::Shi => 5,
             },
             hand! {
                 Piece::King => 2,
@@ -68,17 +68,17 @@ fn test_is_five_pawn_both_team() {
             },
             hand! {
                 Piece::Lance => 3,
-                Piece::Pawn => 5,
+                Piece::Shi => 5,
             },
         ])
         .unwrap();
 
     println!("Deal event: {:?}", deal_event);
-    assert_eq!(deal_event, DealEvent::FivePawnBothTeams,);
+    assert_eq!(deal_event, DealEvent::FiveShiBothTeams,);
 }
 
 // 北南チーム内で2人が歩を5枚ずつ持つ配牌を与え、配牌時に
-// DealEvent::FivePawnSameTeam { team: Team::NorthSouth } が発生することを検証するテスト。
+// DealEvent::FiveShiSameTeam { team: Team::NorthSouth } が発生することを検証するテスト。
 #[test]
 fn test_is_five_pawn_same_team() {
     let mut round = GoitaRound::new(BoardDirection::North);
@@ -88,7 +88,7 @@ fn test_is_five_pawn_same_team() {
             hand! {
                 Piece::Gold => 2,
                 Piece::Silver => 1,
-                Piece::Pawn => 5,
+                Piece::Shi => 5,
             },
             hand! {
                 Piece::King => 2,
@@ -98,7 +98,7 @@ fn test_is_five_pawn_same_team() {
             },
             hand! {
                 Piece::Lance => 3,
-                Piece::Pawn => 5,
+                Piece::Shi => 5,
             },
             hand! {
                 Piece::Silver => 3,
@@ -111,7 +111,7 @@ fn test_is_five_pawn_same_team() {
     println!("Deal event: {:?}", deal_event);
     assert_eq!(
         deal_event,
-        DealEvent::FivePawnSameTeam {
+        DealEvent::FiveShiSameTeam {
             team: Team::NorthSouth
         }
     );
@@ -119,9 +119,9 @@ fn test_is_five_pawn_same_team() {
 
 // 北家の手札が「歩6枚（六歩）」役になることを検証するテスト。
 // GoitaRound を北家開始で初期化し、4人分の手札を固定で配る。
-// 北家の手札は Gold1, Silver1, Pawn6 なので、期待される役は SixPawn（30点）。
+// 北家の手札は Gold1, Silver1, Shi6 なので、期待される役は SixPawn（30点）。
 // deal_hands の結果として返る DealEvent が、
-// player: North / rank: HandRank::SixPawn { score: 30 } と一致することを確認している。
+// player: North / rank: HandRank::SixShi { score: 30 } と一致することを確認している。
 #[test]
 fn test_is_six_pawn() {
     let mut round = GoitaRound::new(BoardDirection::North);
@@ -131,7 +131,7 @@ fn test_is_six_pawn() {
             hand! {
                 Piece::Gold => 1,
                 Piece::Silver => 1,
-                Piece::Pawn => 6,
+                Piece::Shi => 6,
             },
             hand! {
                 Piece::King => 2,
@@ -146,7 +146,7 @@ fn test_is_six_pawn() {
             },
             hand! {
                 Piece::Lance => 4,
-                Piece::Pawn => 4,
+                Piece::Shi => 4,
             },
         ])
         .unwrap();
@@ -156,13 +156,13 @@ fn test_is_six_pawn() {
         deal_event,
         DealEvent::HandRank {
             player: BoardDirection::North,
-            rank: HandRank::SixPawn { score: 30 }
+            rank: HandRank::SixShi { score: 30 }
         }
     );
 }
 
-// 北家に「歩7枚（SevenPawn）」の手牌を配ったとき、
-// deal_hands が HandRank::SevenPawn { score: 60 } を返すことを検証するテスト。
+// 北家に「歩7枚（SevenShi）」の手牌を配ったとき、
+// deal_hands が HandRank::SevenShi { score: 60 } を返すことを検証するテスト。
 // 他の3人には通常の手牌を配り、役判定対象が北家のみであることを明確にしている。
 #[test]
 fn test_is_seven_pawn() {
@@ -172,7 +172,7 @@ fn test_is_seven_pawn() {
         .deal_hands(vec![
             hand! {
                 Piece::Gold => 1,
-                Piece::Pawn => 7,
+                Piece::Shi => 7,
             },
             hand! {
                 Piece::King => 2,
@@ -188,7 +188,7 @@ fn test_is_seven_pawn() {
             hand! {
                 Piece::Silver => 1,
                 Piece::Lance => 4,
-                Piece::Pawn => 3,
+                Piece::Shi => 3,
             },
         ])
         .unwrap();
@@ -198,13 +198,13 @@ fn test_is_seven_pawn() {
         deal_event,
         DealEvent::HandRank {
             player: BoardDirection::North,
-            rank: HandRank::SevenPawn { score: 60 }
+            rank: HandRank::SevenShi { score: 60 }
         }
     );
 }
 
-// 北家に「歩8枚（EightPawn）」の手牌を配ったとき、
-// deal_hands が HandRank::EightPawn を返すことを検証するテスト。
+// 北家に「歩8枚（EightShi）」の手牌を配ったとき、
+// deal_hands が HandRank::EightShi を返すことを検証するテスト。
 // 他の3人には通常構成の手牌を配り、役判定が北家の配牌に基づくことを確認している。
 // println! は DealEvent の内容をデバッグ出力するために置かれている。
 #[test]
@@ -214,7 +214,7 @@ fn test_is_eight_pawn() {
     let deal_event = round
         .deal_hands(vec![
             hand! {
-                Piece::Pawn => 8,
+                Piece::Shi => 8,
             },
             hand! {
                 Piece::King => 2,
@@ -231,7 +231,7 @@ fn test_is_eight_pawn() {
                 Piece::Gold => 1,
                 Piece::Silver => 1,
                 Piece::Lance => 4,
-                Piece::Pawn => 2,
+                Piece::Shi => 2,
             },
         ])
         .unwrap();
@@ -241,7 +241,7 @@ fn test_is_eight_pawn() {
         deal_event,
         DealEvent::HandRank {
             player: BoardDirection::North,
-            rank: HandRank::EightPawn
+            rank: HandRank::EightShi
         }
     );
 }

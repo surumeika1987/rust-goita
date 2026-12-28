@@ -1,18 +1,33 @@
 # goita
 
-goita is a Rust crate that provides **game flow logic and a public API** for Goita.  
-Built on top of `goita_core`, it handles higher-level gameplay concerns such as round progression, game state management, and rule application.
+`goita` is a Rust crate that provides the core piece and board logic, game flow, and public API for the Japanese game Goita.
 
-[日本語 README](./README_ja.md)
+See the [API documentation on docs.rs](https://docs.rs/goita) for details.
+
+[日本語版 README](./README_ja.md)
 
 ## Features
 
-- `GoitaGame`: game-level lifecycle management
-- `GoitaRound`: round-level progression logic
-- `GoitaRule`: configurable rule set
-- `ApplyResult` / `DealEvent` / `RoundResult` / `GameResult`: typed events and outcomes
+- `Board`: board state
+- `Piece`: Goita pieces
+- `PlayerAction`: player actions
+- `GoitaGame`: management of the full game, including scores and rounds
+- `GoitaRound`: round state and turn management
+- `GoitaRule`: game rule settings
+- `ApplyResult`, `DealEvent`, `RoundResult`, and `GameResult`: action, deal, and result types
+
+## Quick start
+
+```rust
+use goita::{BoardDirection, GoitaGame, GoitaRule};
+
+let mut game = GoitaGame::new_with_seed(GoitaRule::default(), BoardDirection::North, 42);
+let _deal_event = game.start_new_round()?;
+
+assert!(game.check_game_over().is_none());
+# Ok::<(), goita::Error>(())
+```
 
 ## License
 
-This project is dual-licensed under **MIT License** or **Apache License Version 2.0**.  
-You may choose either license.
+This project is licensed under the [MIT License](./LICENSE-MIT).

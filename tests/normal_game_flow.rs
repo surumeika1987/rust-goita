@@ -23,12 +23,12 @@ fn test_normal_game_flow() {
     let action_result = game.play_turn(
         BoardDirection::North,
         PlayerAction::Place {
-            top: Piece::Pawn,
-            bottom: Piece::Pawn,
+            top: Piece::Shi,
+            bottom: Piece::Shi,
         },
     );
     println!(
-        "North tries to place Pawn-Pawn before starting round: {:?}",
+        "North tries to place Shi-Shi before starting round: {:?}",
         action_result
     );
     assert_eq!(action_result, Err(Error::GameNotStarted));
@@ -51,7 +51,7 @@ fn test_normal_game_flow() {
             Piece::Silver => 1,
             Piece::Knight => 1,
             Piece::Lance => 2,
-            Piece::Pawn => 2,
+            Piece::Shi => 2,
         }
     );
 
@@ -62,7 +62,7 @@ fn test_normal_game_flow() {
             Piece::Rook => 1,
             Piece::Gold => 2,
             Piece::Knight => 2,
-            Piece::Pawn => 3,
+            Piece::Shi => 3,
         }
     );
 
@@ -77,7 +77,7 @@ fn test_normal_game_flow() {
             Piece::Gold => 1,
             Piece::Silver => 1,
             Piece::Lance => 2,
-            Piece::Pawn => 3,
+            Piece::Shi => 3,
         }
     );
 
@@ -90,7 +90,7 @@ fn test_normal_game_flow() {
             Piece::Bishop => 1,
             Piece::Silver => 2,
             Piece::Knight => 1,
-            Piece::Pawn => 2,
+            Piece::Shi => 2,
         }
     );
 
@@ -98,12 +98,12 @@ fn test_normal_game_flow() {
     let action_result = game.play_turn(
         BoardDirection::West,
         PlayerAction::Place {
-            top: Piece::Pawn,
-            bottom: Piece::Pawn,
+            top: Piece::Shi,
+            bottom: Piece::Shi,
         },
     );
     println!(
-        "West tries to place Pawn-Pawn on first turn: {:?}",
+        "West tries to place Shi-Shi on first turn: {:?}",
         action_result
     );
     assert_eq!(action_result, Err(Error::NotYourTurn));
@@ -158,11 +158,11 @@ fn test_normal_game_flow() {
         BoardDirection::East,
         PlayerAction::Place {
             top: Piece::Rook,
-            bottom: Piece::Pawn,
+            bottom: Piece::Shi,
         },
     );
     println!(
-        "East tries to place Rook-Pawn (top piece different from last placed Pawn and face-up): {:?}",
+        "East tries to place Rook-Shi (top piece different from last placed Shi and face-up): {:?}",
         action_result
     );
     assert_eq!(
@@ -218,40 +218,40 @@ fn test_normal_game_flow() {
         BoardDirection::South,
         PlayerAction::Place {
             top: Piece::King,
-            bottom: Piece::Pawn,
+            bottom: Piece::Shi,
         },
     );
-    println!("South places King-Pawn: {:?}", action_result);
+    println!("South places King-Shi: {:?}", action_result);
     assert_eq!(action_result, Ok(ApplyResult::Continuing));
     println!(
-        "South's board after placing King-Pawn: {:?}",
+        "South's board after placing King-Shi: {:?}",
         game.player_board(BoardDirection::South)
     );
     assert_eq!(
         game.player_board(BoardDirection::South).unwrap(),
         vec![
             PieceWithFacing::FaceUp(Piece::King),
-            PieceWithFacing::FaceUp(Piece::Pawn),
+            PieceWithFacing::FaceUp(Piece::Shi),
         ]
     );
 
-    // Check InvalidPlace error(try to place King when last placed piece is Pawn and top piece
+    // Check InvalidPlace error(try to place King when last placed piece is Shi and top piece
     // is King)
     let action_result = game.play_turn(
         BoardDirection::West,
         PlayerAction::Place {
             top: Piece::King,
-            bottom: Piece::Pawn,
+            bottom: Piece::Shi,
         },
     );
     println!(
-        "West tries to place King-Pawn (top piece is King and last placed piece is Pawn): {:?}",
+        "West tries to place King-Shi (top piece is King and last placed piece is Shi): {:?}",
         action_result
     );
     assert_eq!(
         action_result,
         Err(Error::InvalidPlace(InvalidPlaceError::PieceMismatch {
-            expected: Piece::Pawn,
+            expected: Piece::Shi,
             actual: Piece::King
         }))
     );
@@ -265,14 +265,14 @@ fn test_normal_game_flow() {
     let action_result = game.play_turn(
         BoardDirection::North,
         PlayerAction::Place {
-            top: Piece::Pawn,
+            top: Piece::Shi,
             bottom: Piece::Lance,
         },
     );
-    println!("North places Pawn-Lance: {:?}", action_result);
+    println!("North places Shi-Lance: {:?}", action_result);
     assert_eq!(action_result, Ok(ApplyResult::Continuing));
     println!(
-        "North's board after placing Pawn-Lance: {:?}",
+        "North's board after placing Shi-Lance: {:?}",
         game.player_board(BoardDirection::North)
     );
     assert_eq!(
@@ -280,7 +280,7 @@ fn test_normal_game_flow() {
         vec![
             PieceWithFacing::FaceDown(Piece::Lance),
             PieceWithFacing::FaceUp(Piece::Knight),
-            PieceWithFacing::FaceUp(Piece::Pawn),
+            PieceWithFacing::FaceUp(Piece::Shi),
             PieceWithFacing::FaceUp(Piece::Lance),
         ]
     );
@@ -301,11 +301,11 @@ fn test_normal_game_flow() {
         BoardDirection::West,
         PlayerAction::Place {
             top: Piece::King,
-            bottom: Piece::Pawn,
+            bottom: Piece::Shi,
         },
     );
     println!(
-        "West tries to place King-Pawn (top piece is King and last placed piece is Lance): {:?}",
+        "West tries to place King-Shi (top piece is King and last placed piece is Lance): {:?}",
         action_result
     );
     assert_eq!(
@@ -348,7 +348,7 @@ fn test_normal_game_flow() {
         vec![
             PieceWithFacing::FaceDown(Piece::Lance),
             PieceWithFacing::FaceUp(Piece::Knight),
-            PieceWithFacing::FaceUp(Piece::Pawn),
+            PieceWithFacing::FaceUp(Piece::Shi),
             PieceWithFacing::FaceUp(Piece::Lance),
             PieceWithFacing::FaceDown(Piece::Gold),
             PieceWithFacing::FaceUp(Piece::Silver),
@@ -482,11 +482,11 @@ fn test_normal_game_flow() {
     let action_result = game.play_turn(
         BoardDirection::West,
         PlayerAction::Place {
-            top: Piece::Pawn,
-            bottom: Piece::Pawn,
+            top: Piece::Shi,
+            bottom: Piece::Shi,
         },
     );
-    println!("West places Pawn-Pawn: {:?}", action_result);
+    println!("West places Shi-Shi: {:?}", action_result);
     assert_eq!(
         action_result,
         Ok(ApplyResult::RoundOver(RoundResult::new(
@@ -508,12 +508,12 @@ fn test_normal_game_flow() {
     let action_result = game.play_turn(
         BoardDirection::North,
         PlayerAction::Place {
-            top: Piece::Pawn,
-            bottom: Piece::Pawn,
+            top: Piece::Shi,
+            bottom: Piece::Shi,
         },
     );
     println!(
-        "North tries to place Pawn-Pawn after round is over: {:?}",
+        "North tries to place Shi-Shi after round is over: {:?}",
         action_result
     );
     assert_eq!(action_result, Err(Error::RoundIsOver));
@@ -539,7 +539,7 @@ fn test_normal_game_flow() {
             Piece::Gold => 1,
             Piece::Knight => 2,
             Piece::Lance => 1,
-            Piece::Pawn => 2,
+            Piece::Shi => 2,
         }
     );
 
@@ -550,7 +550,7 @@ fn test_normal_game_flow() {
             Piece::Silver => 2,
             Piece::Knight => 1,
             Piece::Lance => 1,
-            Piece::Pawn => 4,
+            Piece::Shi => 4,
         }
     );
 
@@ -566,7 +566,7 @@ fn test_normal_game_flow() {
             Piece::Gold => 1,
             Piece::Silver => 1,
             Piece::Lance => 2,
-            Piece::Pawn => 1,
+            Piece::Shi => 1,
         }
     );
 
@@ -578,7 +578,7 @@ fn test_normal_game_flow() {
             Piece::Gold => 2,
             Piece::Silver => 1,
             Piece::Knight => 1,
-            Piece::Pawn => 3,
+            Piece::Shi => 3,
         }
     );
 
@@ -586,20 +586,20 @@ fn test_normal_game_flow() {
     let action_result = game.play_turn(
         BoardDirection::West,
         PlayerAction::Place {
-            top: Piece::Pawn,
+            top: Piece::Shi,
             bottom: Piece::Bishop,
         },
     );
-    println!("West places Pawn-Bishop: {:?}", action_result);
+    println!("West places Shi-Bishop: {:?}", action_result);
     assert_eq!(action_result, Ok(ApplyResult::Continuing));
     println!(
-        "West's board after placing Pawn-Bishop: {:?}",
+        "West's board after placing Shi-Bishop: {:?}",
         game.player_board(BoardDirection::West)
     );
     assert_eq!(
         game.player_board(BoardDirection::West).unwrap(),
         vec![
-            PieceWithFacing::FaceDown(Piece::Pawn),
+            PieceWithFacing::FaceDown(Piece::Shi),
             PieceWithFacing::FaceUp(Piece::Bishop),
         ]
     );
@@ -658,14 +658,14 @@ fn test_normal_game_flow() {
     let action_result = game.play_turn(
         BoardDirection::North,
         PlayerAction::Place {
-            top: Piece::Pawn,
-            bottom: Piece::Pawn,
+            top: Piece::Shi,
+            bottom: Piece::Shi,
         },
     );
-    println!("North places Pawn-Pawn: {:?}", action_result);
+    println!("North places Shi-Shi: {:?}", action_result);
     assert_eq!(action_result, Ok(ApplyResult::Continuing));
     println!(
-        "North's board after placing Pawn-Pawn: {:?}",
+        "North's board after placing Shi-Shi: {:?}",
         game.player_board(BoardDirection::North)
     );
     assert_eq!(
@@ -675,8 +675,8 @@ fn test_normal_game_flow() {
             PieceWithFacing::FaceUp(Piece::Gold),
             PieceWithFacing::FaceDown(Piece::Knight),
             PieceWithFacing::FaceUp(Piece::Knight),
-            PieceWithFacing::FaceDown(Piece::Pawn),
-            PieceWithFacing::FaceUp(Piece::Pawn),
+            PieceWithFacing::FaceDown(Piece::Shi),
+            PieceWithFacing::FaceUp(Piece::Shi),
         ]
     );
 
@@ -709,8 +709,8 @@ fn test_normal_game_flow() {
             PieceWithFacing::FaceUp(Piece::Gold),
             PieceWithFacing::FaceDown(Piece::Knight),
             PieceWithFacing::FaceUp(Piece::Knight),
-            PieceWithFacing::FaceDown(Piece::Pawn),
-            PieceWithFacing::FaceUp(Piece::Pawn),
+            PieceWithFacing::FaceDown(Piece::Shi),
+            PieceWithFacing::FaceUp(Piece::Shi),
             PieceWithFacing::FaceDown(Piece::Lance),
             PieceWithFacing::FaceUp(Piece::Rook),
         ]
