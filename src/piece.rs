@@ -1,8 +1,4 @@
-/// Represents a shogi piece used in Goita (ごいた).
-///
-/// Goita is a traditional board game from the Noto Peninsula (能登半島) of Japan,
-/// played with a subset of shogi pieces. Each variant corresponds to a specific
-/// piece with its own role in the game.
+/// A piece type used by the game.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Piece {
     /// King (王)
@@ -24,17 +20,7 @@ pub enum Piece {
 }
 
 impl Piece {
-    /// Goita pieces have different point values based on their type. This method returns the point
-    /// Value of the piece, which can be used for scoring and strategic evaluation in the game. The
-    /// point values are assigned as follows:
-    /// King: 50 points
-    /// Rook: 40 points
-    /// Bishop: 40 points
-    /// Gold: 30 points
-    /// Silver: 30 points
-    /// Knight: 20 points
-    /// Lance: 20 points
-    /// Shi: 10 points
+    /// Returns the point value used for scoring.
     pub fn point_value(&self) -> u8 {
         match self {
             Piece::King => 50,
@@ -49,17 +35,9 @@ impl Piece {
     }
 }
 
-/// Default piece distribution used to initialize a standard Goita set.
+/// Default piece distribution used to initialize a game.
 ///
-/// Each tuple represents `(Piece, count)`, and the total number of pieces is 32:
-/// - King: 2
-/// - Rook: 2
-/// - Bishop: 2
-/// - Gold: 4
-/// - Silver: 4
-/// - Knight: 4
-/// - Lance: 4
-/// - Shi: 10
+/// Each tuple represents `(Piece, count)`; the set contains 32 pieces.
 pub const DEFAULT_PIECES: [(Piece, u8); 8] = [
     (Piece::King, 2),
     (Piece::Rook, 2),

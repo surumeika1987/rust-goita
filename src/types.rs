@@ -32,7 +32,7 @@ pub enum InvalidPlaceError {
     FaceDownNotAllowed,
     /// The placed piece does not match the expected piece for the target position.
     PieceMismatch { expected: Piece, actual: Piece },
-    /// A king was placed in a position where king placement is not allowed.
+    /// A King (王) was placed where it is not allowed.
     InvalidKingPlacement,
 }
 
@@ -55,7 +55,7 @@ pub enum DealEvent {
     FiveShiSameTeam {
         team: Team,
     },
-    /// Two players from different teams both have five or more Shi in hand.
+    /// Two players from different teams both have five or more Shi (し) in hand.
     FiveShiBothTeams,
     HandRank {
         player: BoardDirection,

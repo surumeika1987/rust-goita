@@ -1,7 +1,8 @@
 //! Core game logic and public API for Goita.
 //!
-//! This crate provides the `GoitaGame` and `GoitaRound` types, game rules,
-//! action results, and related domain types for building Goita applications.
+//! The core logic is implemented in `src/lib.rs`, with `GoitaGame` and
+//! `GoitaRound` as the main entry points, plus game rules, action results, and
+//! related domain types.
 //!
 //! # Example
 //! ```rust
